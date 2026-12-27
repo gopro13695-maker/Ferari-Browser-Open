@@ -1,0 +1,5 @@
+# License scope
+
+The root MIT license applies to the original Ferari Browser project source code, build/test scripts, associated project documentation, and the project-owned runtime artwork included in this repository: the two Ferari/Helly brand PNG masters and derived ICO resources in `GLASS/assets/brand/`, the 17 Helly pose PNGs and the five motion atlas PNGs in `GLASS/assets/helly/`. This is a copyright grant for these included materials, including use, modification, redistribution and commercial use under the MIT conditions. It does not extend to unsubmitted original Blender projects, unrelated recordings, marketing videos, or other private media.
+
+The root license does not transfer any trademark or brand-identity rights, imply project endorsement, or grant rights to third-party marks or materials. Third-party dependencies and Tabler icons remain under their own licenses and notices. See [THIRD-PARTY.md](THIRD-PARTY.md) and [ASSET-PROVENANCE.md](ASSET-PROVENANCE.md).

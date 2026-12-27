@@ -1,0 +1,96 @@
+{
+  "description": "Original coral Saturated 6-second renders; original 30fps, no frame interpolation/generation; uniform crop and premultiplied Lanczos resize, 12 columns, 15 rows.",
+  "fps": 30,
+  "frames": 180,
+  "frame_size": 96,
+  "columns": 12,
+  "rows": 15,
+  "source_crop": [
+    31,
+    33,
+    471,
+    473
+  ],
+  "states": [
+    {
+      "name": "idle",
+      "resource": 340,
+      "source_path": "01 Saturated/Transparent/Animation frames",
+      "source_sha256_sequence": "62344aaf80b665e6573a1a3d5144521dee3ce39316e2f6fe9b4ccde724fb80d1",
+      "sha256": "9f6129c9aff3fc6e1eeff86e5bb1927514485a65a36ce4886be65256f5aa5bbc",
+      "bytes": 387706,
+      "indexed": true,
+      "quantizer": "libimagequant 1.1.6, no dithering",
+      "quantization_rms": [
+        1.295216383219255,
+        1.091590681551186,
+        1.102576543264782,
+        0.8602909680849372
+      ]
+    },
+    {
+      "name": "thinking",
+      "resource": 341,
+      "source_path": "Emotions/01 Thought/01 Saturated/Transparent frames",
+      "source_sha256_sequence": "1c8d6386427b87762473fd3fd902e2116a0d8b89311ed25ca9114085bc80939c",
+      "sha256": "2101e7a6082981601360f8b5714f08cd99cbf4f4ecc564ca0c674c63fc38be9a",
+      "bytes": 368076,
+      "indexed": true,
+      "quantizer": "libimagequant 1.1.6, no dithering",
+      "quantization_rms": [
+        1.341030480925622,
+        1.1023280245409128,
+        1.117076272737298,
+        0.8719696478340442
+      ]
+    },
+    {
+      "name": "navigate",
+      "resource": 342,
+      "source_path": "Emotions/05 Interest nod/01 Saturated/Transparent frames",
+      "source_sha256_sequence": "f567a99a932b7e3f91c6edd99ad53d51e812eb1a2d81e0031e1b12140a452fe8",
+      "sha256": "5def69ed1485bff592eef58096af708b25b35b9e7e7324b256a12e2d6784290e",
+      "bytes": 399778,
+      "indexed": true,
+      "quantizer": "libimagequant 1.1.6, no dithering",
+      "quantization_rms": [
+        1.344261763730938,
+        1.1009775529705688,
+        1.1050043773654987,
+        0.8832871996163948
+      ]
+    },
+    {
+      "name": "success",
+      "resource": 343,
+      "source_path": "Emotions/03 Admiration/01 Saturated/Transparent frames",
+      "source_sha256_sequence": "7102ccc29f91535c02e061e0ec374dae2b6e7dd6045d856c197decf4be932d81",
+      "sha256": "0839e47554029452e301e166406071ed23fca006c6cec1f8c155c13143d5ff03",
+      "bytes": 381909,
+      "indexed": true,
+      "quantizer": "libimagequant 1.1.6, no dithering",
+      "quantization_rms": [
+        1.381955785827275,
+        1.1348864184038283,
+        1.137830321900056,
+        0.8761855394475745
+      ]
+    },
+    {
+      "name": "error",
+      "resource": 344,
+      "source_path": "Emotions/04 Boredom/01 Saturated/Transparent frames",
+      "source_sha256_sequence": "b6f812cc622e3548a6ea5cb9fe163983d026512a0e05288c3893285c24cafc7f",
+      "sha256": "81cba1108eb2c8efaa9b26d9041e3c23214663c75656f3c0f65c299152c5ae73",
+      "bytes": 357833,
+      "indexed": true,
+      "quantizer": "libimagequant 1.1.6, no dithering",
+      "quantization_rms": [
+        1.1538753977973424,
+        0.9859127221211987,
+        1.001946408216663,
+        0.8297205395818597
+      ]
+    }
+  ]
+}

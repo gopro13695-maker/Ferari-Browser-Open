@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru"><meta charset="utf-8"><title>Ночное небо</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#eeeff4;background:#0d0e13;font:17px/1.41 "SF Pro Display","Segoe UI",sans-serif}
+main{width:min(590px,90%);margin:0 auto;padding-top:24px}header{font-weight:550;letter-spacing:-.3px;font-size:16px;display:flex;align-items:center;gap:8px}
+header span{font-size:23px;font-weight:400;color:#9ebcf9}h1{font-size:37px;letter-spacing:-1.2px;margin:9px 0 16px;line-height:1.04}
+figure{height:147px;position:relative;margin:0 0 12px;overflow:hidden;border-radius:20px;isolation:isolate;
+background:linear-gradient(16deg,#17162f,#392864 53%,#121328);}
+#arc{height:234px;width:115%;background:conic-gradient(from 220deg at 54% 26%,#222945 0,#24418b 14%,#5edbdf 24%,#8479fd 32%,#351e55 41%,#040c29 59%,#325779 72%,#57e0bd 91%,#222945);transform:skew(30deg,-11deg);filter:blur(19px);position:absolute;inset:-41% -9%}
+#terrain{position:absolute;background:linear-gradient(180deg,#1b2840,#0e121f);bottom:0;left:0;right:0;height:71px;clip-path:polygon(0 76%,4% 72%,10% 47%,12% 50%,15% 46%,21% 60%,26% 50%,31% 55%,43% 81%,50% 70%,57% 77%,73% 37%,75% 39%,85% 4%,88% 11%,89% 7%,97% 35%,100% 37%,100% 100%,0 100%)}
+i{border-radius:50%;background:#fff;position:absolute}figcaption{position:absolute;left:17px;bottom:12px;font-size:13px;font-weight:550}
+section{margin:0 0 10px;padding:14px 18px 17px;background:#1a1b22;border-radius:18px}strong{font-size:20px;letter-spacing:-.2px;font-weight:530;line-height:1.25;color:#a6cafe}p{margin:5px 0 0;color:#c5c6cf}
+</style>
+<main><header><span>✦</span> Атлас наблюдений</header>
+<h1>Северное сияние</h1>
+<figure><div id="arc"></div><div id="sky"></div><div id="terrain"></div><figcaption>Кольский полуостров</figcaption></figure>
+<section><strong>Почему светится небо</strong><p>Заряженные частицы движутся вдоль линий магнитного поля Земли. При столкновении с ними атомы в атмосфере начинают светиться.</p></section>
+<section><strong>Свет и цвет</strong><p>Зелёный и красный свет излучает кислород. Синие и фиолетовые оттенки связаны с азотом.</p></section>
+<section><strong>Как наблюдать сияние</strong><p>Выберите ясную ночь и место вдали от городских огней. Дайте глазам привыкнуть к темноте.</p></section>
+</main><script>
+let seed=39;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+for(let n=0;n<115;n++){let dot=document.createElement('i');let k=rand()**3*1.6+.45;
+dot.style.cssText='left:'+rand()*100+'%;top:'+rand()*97+'%;width:'+k+'px;height:'+k+'px;opacity:'+(rand()*.65+.26);document.querySelector('#sky').append(dot)}
+</script></html>

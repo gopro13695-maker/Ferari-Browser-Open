@@ -1,0 +1,69 @@
+name: Sign reviewed Windows release (when approved)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sign:
+    # Deliberately disabled until the service accepts this project and protected environment is configured.
+    if: ${{ vars.SIGNPATH_ENABLED == 'true' && startsWith(github.ref, 'refs/tags/v') && github.ref_protected }}
+    runs-on: windows-2025
+    environment: code-signing
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and test reviewed release
+        shell: pwsh
+        run: ./ci/build.ps1
+      - name: Confirm tag matches executable version
+        shell: pwsh
+        run: |
+          $v=(Get-Item -LiteralPath 'dist/unsigned/Ferari Browser.exe').VersionInfo.ProductVersion
+          if ($v -notmatch '^\d+\.\d+\.\d+\.\d+$') { throw 'Unexpected product version' }
+          if ($env:GITHUB_REF_NAME -cne "v$v" -and $env:GITHUB_REF_NAME -cne ('v'+($v -replace '\.0$',''))) { throw 'Release tag/version mismatch' }
+      - name: Upload tested executable to verified artifact storage
+        id: unsigned
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Ferari-Browser-signing-input-${{ github.sha }}
+          path: dist/unsigned/Ferari Browser.exe
+          if-no-files-found: error
+          retention-days: 14
+      - name: Request policy-approved signature
+        uses: signpath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3.3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          github-artifact-id: ${{ steps.unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 3000
+          output-artifact-directory: dist/signed-executable
+      - name: Verify trusted signature and prepare signed package
+        shell: pwsh
+        env:
+          EXPECTED_SIGNER_SUBJECT: ${{ vars.SIGNPATH_EXPECTED_SIGNER_SUBJECT }}
+        run: |
+          $incoming='dist/signed-executable/Ferari Browser.exe'
+          $signature=Get-AuthenticodeSignature -LiteralPath $incoming
+          if ($signature.Status -ne 'Valid' -or !$signature.SignerCertificate -or !$signature.TimeStamperCertificate) { throw 'Signature must be valid and timestamped' }
+          if ([string]::IsNullOrWhiteSpace($env:EXPECTED_SIGNER_SUBJECT) -or $signature.SignerCertificate.Subject -cne $env:EXPECTED_SIGNER_SUBJECT) { throw 'Unexpected signing certificate subject' }
+          if ((Get-Item -LiteralPath $incoming).VersionInfo.ProductVersion -ne (Get-Item -LiteralPath 'dist/unsigned/Ferari Browser.exe').VersionInfo.ProductVersion) { throw 'Unexpected signed product version' }
+          $signedVersion=(Get-Item -LiteralPath $incoming).VersionInfo
+          if ($signedVersion.ProductName -ne 'Ferari Browser' -or $signedVersion.OriginalFilename -ne 'Ferari Browser.exe') { throw 'Unexpected signed executable identity' }
+          Copy-Item -LiteralPath 'dist/unsigned' -Destination 'dist/signed' -Recurse
+          Copy-Item -LiteralPath $incoming -Destination 'dist/signed/Ferari Browser.exe' -Force
+          (Get-Content -LiteralPath 'dist/signed/BUILD-INFO.txt' -Raw).Replace('Ferari Browser unsigned CI artifact','Ferari Browser signed CI artifact') | Set-Content -LiteralPath 'dist/signed/BUILD-INFO.txt' -Encoding utf8
+          "Verified Authenticode signer: $($signature.SignerCertificate.Subject)" | Add-Content -LiteralPath 'dist/signed/BUILD-INFO.txt'
+          ./ci/hash-package.ps1 -Directory dist/signed
+      - name: Upload exact verified signed release package (manual publication only)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Ferari-Browser-signed-x64-${{ github.sha }}
+          path: dist/signed/
+          if-no-files-found: error
+          retention-days: 30

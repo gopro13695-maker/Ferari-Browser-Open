@@ -1,0 +1,10 @@
+# Runtime asset provenance
+
+| Files | Provenance | License status |
+|---|---|---|
+| `GLASS/assets/brand/HellyLight.png`, `HellyDark.png`, derived `.ico` files | Project-owner-provided 400×400 original PNGs; icon resources generated without altering artwork | Project-owned included runtime artwork, MIT |
+| `GLASS/assets/helly/pose00.png` through `pose16.png`, `motion/*.png` | Original project Helly character and authored Blender motion; output hashes recorded in `GLASS/assets/helly/motion/manifest.json` | Project-owned included runtime artwork, MIT |
+| `GLASS/assets/third_party/tabler/*` | Upstream Tabler SVGs, hash-pinned mapping and generated native geometry | Third-party MIT; upstream notice retained, not relicensed |
+| `GLASS/assets/Glass.rc`, `Glass.manifest`, resource README files and motion manifest | Project build metadata and resource definitions | Original project code and associated documentation, root MIT |
+
+All 94 runtime asset paths were compared with the original project checkout: 75 match byte for byte; 19 PNGs have been losslessly stripped of text metadata, with all other PNG chunk bytes (including image data) unchanged. All 24 native ICON/RCDATA paths resolve and all five motion atlas lengths/SHA-256 hashes match the corresponding runtime manifest. The two ICO files each contain ten PNG frames, none with private text/EXIF metadata. No font binary is included. These technical checks establish source identity against project provenance records; the project owner authorizes MIT licensing of the included original runtime artwork. No third-party rights are claimed. The repository excludes separate Blender production files, reference photographs/screenshots, render caches and recordings, old binaries, unrelated media, fonts and private asset history. The original full-resolution character sources are retained separately and are not needed by CMake to compile the checked-in runtime resources. The root MIT copyright grant does not grant trademark rights or imply third-party endorsement.

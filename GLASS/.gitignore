@@ -1,0 +1,9 @@
+/out/
+/dist/
+/.local/
+__pycache__/
+*.user
+*.pdb
+*.db*
+*.key
+*.pem

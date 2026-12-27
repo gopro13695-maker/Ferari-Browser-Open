@@ -1,0 +1,3 @@
+# Keep upstream bytes unchanged on Windows (manifest verifies exact SHA-256).
+*.svg -text
+LICENSE -text

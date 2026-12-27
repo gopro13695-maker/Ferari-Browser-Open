@@ -1,0 +1,49 @@
+#include <windows.h>
+1 ICON "brand/HellyLight.ico"
+2 ICON "brand/HellyDark.ico"
+300 RCDATA "helly/pose00.png"
+301 RCDATA "helly/pose01.png"
+302 RCDATA "helly/pose02.png"
+303 RCDATA "helly/pose03.png"
+304 RCDATA "helly/pose04.png"
+305 RCDATA "helly/pose05.png"
+306 RCDATA "helly/pose06.png"
+307 RCDATA "helly/pose07.png"
+308 RCDATA "helly/pose08.png"
+309 RCDATA "helly/pose09.png"
+310 RCDATA "helly/pose10.png"
+311 RCDATA "helly/pose11.png"
+312 RCDATA "helly/pose12.png"
+313 RCDATA "helly/pose13.png"
+314 RCDATA "helly/pose14.png"
+315 RCDATA "helly/pose15.png"
+316 RCDATA "helly/pose16.png"
+340 RCDATA "helly/motion/idle.png"
+341 RCDATA "helly/motion/thinking.png"
+342 RCDATA "helly/motion/navigate.png"
+343 RCDATA "helly/motion/success.png"
+344 RCDATA "helly/motion/error.png"
+1 VERSIONINFO
+FILEVERSION 0,3,0,0
+PRODUCTVERSION 0,3,0,0
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0x02L
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "040904b0"
+  BEGIN
+   VALUE "ProductName","Ferari Browser"
+   VALUE "FileDescription","Ferari Browser"
+   VALUE "FileVersion","0.3.0.0"
+   VALUE "ProductVersion","0.3.0.0"
+   VALUE "OriginalFilename","Ferari Browser.exe"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x409, 1200
+ END
+END
