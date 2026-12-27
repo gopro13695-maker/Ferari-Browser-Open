@@ -1,0 +1,2 @@
+# Preserve byte-exact upstream notice for CMake SHA-256 validation.
+LICENSE.MIT -text
