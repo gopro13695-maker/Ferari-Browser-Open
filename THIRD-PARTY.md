@@ -1,7 +1,7 @@
 # Third-party notices and dependencies
 
 - **Tabler Icons**: MIT, copyright Pawel Kuna, retained at `GLASS/assets/third_party/tabler/LICENSE`; the source SVG manifest and generated geometry are pinned and checked by `GLASS/tools/compile_tabler.py --check`.
-- **nlohmann/json** 3.12.0: MIT; the pinned original upstream LICENSE.MIT is downloaded and included as JSON-LICENSE.txt in release output.
+- **nlohmann/json** 3.12.0: MIT; the pinned original upstream LICENSE.MIT is retained at `GLASS/assets/third_party/nlohmann-json/LICENSE.MIT`, validated by SHA-256, and included as JSON-LICENSE.txt in release output.
 - **curl/libcurl** 8.24.0: curl license, retained as Curl-LICENSE.txt in release output. Uses Windows Schannel and static library; no OpenSSL bundle.
 - **Microsoft Edge WebView2 SDK** 1.0.4402.50: Microsoft's applicable SDK license/notice (not MIT). CMake downloads the original SDK from NuGet with a pinned SHA-256; required runtime is Microsoft's separately maintained Evergreen runtime. WebView2-LICENSE.txt and WebView2-NOTICE.txt are copied to the build artifact. The SDK static loader links to Microsoft's system-integrated runtime; disclose this dependency to signing providers rather than relicense it.
 - **Local SF Symbols conversion**: the source includes an optional compatibility mapping for a matching font previously installed independently by the Windows user. No font, Apple framework, downloaded font conversion, glyph outlines from that font, reference image or Apple logo is distributed in this repository. The standard bundled fallback uses Tabler. Review licensing separately if this optional local integration is enabled in a public distribution; no endorsement or rights to Apple assets are asserted.
